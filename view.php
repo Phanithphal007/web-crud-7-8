@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,17 +14,19 @@
 
 <body>
 
-    <?php 
-     session_start();
-      if(isset($_SESSION['message'])){
-          ?>
-           <h6><?= $_SESSION['message'] ?></h6>
-          <?php
-      }
-     
-     ?>
+    <?php
+    session_start();
+    if (isset($_SESSION['message'])) {
+    ?>
+        <h6><?= $_SESSION['message'] ?></h6>
+    <?php
+    }
+
+    ?>
+
+
     <div style="width: 100%; height: 100vh;" class="d-flex justify-content-center mt-5">
-     
+
         <div class="control " style="width: 600px; ">
             <div class="d-flex justify-content-between">
                 <h3>Add Student</h3>
@@ -42,23 +43,32 @@
                         <th>SCORE</th>
                         <th>Action</th>
                     </tr>
+                    <!-- select from dataBase -->
+                    <?php
+                    include 'conn.php';
+                    $select = "SELECT id,name,gender,score FROM student";
+                    $check=mysqli_query($conn,$select);
+                    while ($result=mysqli_fetch_assoc($check)) {
+                    ?>
+                    
                     <tr>
-                        <td>234567</td>
-                        <td>kaka</td>
-                        <td>female</td>
-                        <td>200.99</td>
+                        <td><?= $result['id'] ?></td>
+                        <td><?= $result['name'] ?></td>
+                        <td><?= $result['gender'] ?></td>
+                        <td><?= $result['score'] ?></td>
                         <td>
                             <button class="btn btn-sm btn-warning">Update</button>
                             <button class="btn btn-sm btn-danger">Delete</button>
                         </td>
                     </tr>
+                <?php   
+                    }
+                    ?>
 
                 </table>
 
             </div>
         </div>
-
-
         <!-- Modal -->
         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog">
