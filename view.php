@@ -57,7 +57,9 @@
                         <td><?= $result['gender'] ?></td>
                         <td><?= $result['score'] ?></td>
                         <td class="d-flex justify-content-center gap-2">
-                            <button class="btn btn-sm btn-warning">Update</button>
+                           <form action="update.php" method="post">
+                             <button name="update" value="<?=$result['id']?>" class="btn btn-sm btn-warning">Update</button>
+                           </form>
                            <form action="delete.php" method="post">
                                <button name="delete" value="<?= $result['id'] ?>" class="btn btn-sm btn-danger">Delete</button>
                            </form>
