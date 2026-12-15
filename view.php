@@ -11,9 +11,7 @@
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>
 </head>
-
 <body>
-
     <?php
     session_start();
     if (isset($_SESSION['message'])) {
@@ -21,10 +19,7 @@
         <h6><?= $_SESSION['message'] ?></h6>
     <?php
     }
-
     ?>
-
-
     <div style="width: 100%; height: 100vh;" class="d-flex justify-content-center mt-5">
 
         <div class="control " style="width: 600px; ">
